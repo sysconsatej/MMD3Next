@@ -81,6 +81,16 @@ export const fieldData = {
       isEdit: true,
       required: true,
     },
+    {
+      label: "Split Indicator",
+      name: "splitIndicator",
+      type: "radio",
+      radioData: [
+        { label: "Yes", value: "Y" },
+        { label: "No", value: "N" },
+      ],
+      isEdit: true,
+    },
   ],
   csnFields: [
     // {
@@ -960,6 +970,16 @@ export const fieldData = {
       foreignTable: "code-name,tblMasterData",
       required: true,
       isEdit: true,
+    },
+    {
+      label: "Amendment Type",
+      name: "AmendmentTypeId",
+      type: "dropdown",
+      isEdit: true,
+      displayColumn: "m.code",
+      tableName: "tblMasterData m",
+      where: "masterListName  = 'tblCSNAmendment'",
+      orderBy: "m.name",
     },
   ],
   attachmentFields: [

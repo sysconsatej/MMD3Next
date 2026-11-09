@@ -295,6 +295,16 @@ export const fieldData = {
       style: "col-span-2 row-span-1",
       isEdit: true,
     },
+    {
+      label: "Split Indicator",
+      name: "splitIndicator",
+      type: "radio",
+      radioData: [
+        { label: "Yes", value: "Y" },
+        { label: "No", value: "N" },
+      ],
+      isEdit: true,
+    },
     // {
     //   label: "Short Shipment",
     //   name: "shortShipment",
@@ -820,6 +830,16 @@ export const fieldData = {
       foreignTable: "code-name,tblMasterData",
       isEdit: true,
       required: true,
+    },
+    {
+      label: "Amendment Type",
+      name: "AmendmentTypeId",
+      type: "dropdown",
+      isEdit: true,
+      displayColumn: "m.code",
+      tableName: "tblMasterData m",
+      where: "masterListName  = 'tblCSNAmendment'",
+      orderBy: "m.name",
     },
   ],
   tblAttachment: [
