@@ -41,6 +41,7 @@ export default function Home() {
   const { mode, setMode } = formStore();
   const [formData, setFormData] = useState({
     blStatus: mode?.mode === null ? "D" : "",
+    splitIndicator: mode?.mode === null ? "N" : "",
   });
   const [fieldsMode, setFieldsMode] = useState("");
   const [jsonData, setJsonData] = useState(fieldData);

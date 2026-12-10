@@ -302,6 +302,7 @@ export const fieldData = {
       radioData: [
         { label: "Yes", value: "Y" },
         { label: "No", value: "N" },
+        { label: "Final", value: "F" },
       ],
       isEdit: true,
     },
@@ -777,6 +778,7 @@ export const fieldData = {
       displayColumn: "m.code",
       tableName: "tblMasterData m",
       where: "masterListName  = 'tblCSNAmendment'",
+      foreignTable: "code-name,tblMasterData",
       orderBy: "m.name",
     },
   ],
@@ -839,6 +841,7 @@ export const fieldData = {
       displayColumn: "m.code",
       tableName: "tblMasterData m",
       where: "masterListName  = 'tblCSNAmendment'",
+      foreignTable: "code-name,tblMasterData",
       orderBy: "m.name",
     },
   ],

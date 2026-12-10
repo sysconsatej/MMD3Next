@@ -878,7 +878,11 @@ export const setTabDefaultVal = async (tabIndex, setFormData, mode) => {
     setFormData((prev) => {
       const updateTblBl = prev?.tblBl?.map((item, index) => {
         if (index === tabIndex) {
-          return { ...item, ...data?.[0]?.data };
+          return {
+            ...item,
+            ...data?.[0]?.data,
+            splitIndicator: item?.splitIndicator ?? "N",
+          };
         }
         return item;
       });
