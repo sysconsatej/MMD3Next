@@ -145,7 +145,7 @@ export default function Home() {
         fieldData,
         "tblBl",
         mode.formId,
-        '["tblBlContainer","tblBlPackingList"]',
+        '["tblBlContainer","tblBlItinerary","tblBlPackingList"]',
         "blId",
       );
       const { success, result, message, error } = await fetchForm(format);
@@ -358,6 +358,7 @@ export default function Home() {
                 handleChangeEventFunctions={handleChangeEventFunctions}
                 handleBlurEventFunctions={handleBlurEventFunctions}
               />
+
               <FormHeading text="Item Details" />
               <TableGrid
                 fields={jsonData.tblBlPackingList}
@@ -367,6 +368,15 @@ export default function Home() {
                 gridName="tblBlPackingList"
                 buttons={gridButtons}
                 handleBlurEventFunctions={handleBlurEventFunctions}
+              />
+              <FormHeading text="Itinerary" />
+              <TableGrid
+                fields={jsonData.tblBlItinerary}
+                formData={formData}
+                setFormData={setFormData}
+                fieldsMode={mode.mode}
+                gridName="tblBlItinerary"
+                buttons={gridButtons}
               />
             </Box>
             {/* <Box display="flex" justifyContent="center" mt={2}>

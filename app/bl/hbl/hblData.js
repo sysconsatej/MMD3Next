@@ -782,6 +782,7 @@ export const fieldData = {
       orderBy: "m.name",
     },
   ],
+
   tblBlPackingList: [
     { label: "HS No", name: "hsnCode", isEdit: true, required: true },
     {
@@ -832,6 +833,56 @@ export const fieldData = {
       foreignTable: "code-name,tblMasterData",
       isEdit: true,
       required: true,
+    },
+    {
+      label: "Amendment Type",
+      name: "AmendmentTypeId",
+      type: "dropdown",
+      isEdit: true,
+      displayColumn: "m.code",
+      tableName: "tblMasterData m",
+      where: "m.masterListName = 'tblCSNAmendment' AND m.code NOT IN ('X')",
+      foreignTable: "code-name,tblMasterData",
+      orderBy: "m.name",
+    },
+  ],
+  tblBlItinerary: [
+    {
+      label: "Mode of Transfer",
+      name: "modeId",
+      type: "dropdown",
+      tableName: "tblMasterData m",
+      displayColumn: "ISNULL(m.code,'') + ' - ' + ISNULL(m.name,'')",
+      where: "m.masterListName = 'tblMode'",
+      orderBy: "m.name",
+      foreignTable: "code-name,tblMasterData",
+      isEdit: true,
+    },
+    {
+      label: "From Location",
+      name: "fromLocationId",
+      type: "dropdown",
+      tableName: "tblPort p",
+      displayColumn: "ISNULL(p.code,'') + ' - ' + ISNULL(p.name,'')",
+      joins: "JOIN tblMasterData m ON m.id = p.portTypeId",
+      where:
+        "m.name IN ('INLAND PORT','SEA PORT','CONTAINER FREIGHT STATION') ",
+      orderBy: "p.name",
+      foreignTable: "code-name,tblPort",
+      isEdit: true,
+    },
+    {
+      label: "To Location",
+      name: "toLocationId",
+      type: "dropdown",
+      tableName: "tblPort p",
+      displayColumn: "ISNULL(p.code,'') + ' - ' + ISNULL(p.name,'')",
+      joins: "JOIN tblMasterData m ON m.id = p.portTypeId",
+      where:
+        "m.name IN ('INLAND PORT','SEA PORT','CONTAINER FREIGHT STATION') ",
+      orderBy: "p.name",
+      foreignTable: "code-name,tblPort",
+      isEdit: true,
     },
     {
       label: "Amendment Type",
