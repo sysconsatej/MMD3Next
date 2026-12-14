@@ -864,9 +864,21 @@ export const fieldData = {
       type: "dropdown",
       tableName: "tblPort p",
       displayColumn: "ISNULL(p.code,'') + ' - ' + ISNULL(p.name,'')",
-      joins: "JOIN tblMasterData m ON m.id = p.portTypeId",
-      where:
-        "m.name IN ('INLAND PORT','SEA PORT','CONTAINER FREIGHT STATION') ",
+      joins: `
+    LEFT JOIN tblPort p2 ON p2.id = p.referencePortId
+    LEFT JOIN tblLocation l ON l.id = ${userData?.location}
+    JOIN tblMasterData m ON m.id = p.portTypeId
+  `,
+      where: `
+    (
+      m.name IN ('INLAND PORT', 'SEA PORT')
+      OR (
+        m.name = 'CONTAINER FREIGHT STATION'
+        AND p.companyId = ${userData?.companyId}
+        AND l.name = p2.name
+      )
+    )
+  `,
       orderBy: "p.name",
       foreignTable: "code-name,tblPort",
       isEdit: true,
@@ -877,9 +889,21 @@ export const fieldData = {
       type: "dropdown",
       tableName: "tblPort p",
       displayColumn: "ISNULL(p.code,'') + ' - ' + ISNULL(p.name,'')",
-      joins: "JOIN tblMasterData m ON m.id = p.portTypeId",
-      where:
-        "m.name IN ('INLAND PORT','SEA PORT','CONTAINER FREIGHT STATION') ",
+      joins: `
+    LEFT JOIN tblPort p2 ON p2.id = p.referencePortId
+    LEFT JOIN tblLocation l ON l.id = ${userData?.location}
+    JOIN tblMasterData m ON m.id = p.portTypeId
+  `,
+      where: `
+    (
+      m.name IN ('INLAND PORT', 'SEA PORT')
+      OR (
+        m.name = 'CONTAINER FREIGHT STATION'
+        AND p.companyId = ${userData?.companyId}
+        AND l.name = p2.name
+      )
+    )
+  `,
       orderBy: "p.name",
       foreignTable: "code-name,tblPort",
       isEdit: true,
