@@ -69,10 +69,11 @@ export default function Home() {
       return;
     }
 
+    const { tblBlItinerary, ...submitData } = formData;
     const format = formatFormData(
       "tblBl",
       {
-        ...formData,
+        ...submitData,
         mblHblFlag: "MBL",
         locationId: userData?.location || null,
       },

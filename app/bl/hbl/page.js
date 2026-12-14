@@ -144,7 +144,9 @@ export default function Home() {
     }
 
     let allSuccess = true;
-    const format = formFormatThirdLevel(formData);
+    const format = formFormatThirdLevel(formData).map(
+      ({ tblBlItinerary, ...item }) => item,
+    );
     const checkHblMap = format.map((item) => item.hblNo);
     const checkSameHbl = new Set(checkHblMap).size === checkHblMap.length;
     if (!checkSameHbl) {
