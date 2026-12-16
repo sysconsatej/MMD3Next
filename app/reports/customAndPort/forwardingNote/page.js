@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from "react";
@@ -30,6 +31,7 @@ export default function IGMEDI() {
   const [goLoading, setGoLoading] = useState(false);
   const [error, setError] = useState(null);
   const [tableFormData, setTableFormData] = useState([]);
+
   const router = useRouter();
   const userData = getUserByCookies();
 
@@ -45,11 +47,22 @@ export default function IGMEDI() {
   };
 
   const transformed = transformToIds(formData);
-  const isNhavaSheva = Number(transformed?.pod) === 8567;
+
+  // POD Name based condition - No hardcoded IDs
+  const podName = String(
+    formData?.pod?.Name || ""
+  ).trim().toLowerCase();
+
+  const showTextDownload = [
+    "nhava sheva",
+    "mundra",
+  ].includes(podName);
+
   const movementCarrierName =
     formData?.movementCarrierId?.Code ||
     formData?.movementCarrierId?.Name ||
     "";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setGoLoading(true);
@@ -76,6 +89,7 @@ export default function IGMEDI() {
 
       if (res.success) {
         const rows = Array.isArray(res.data) ? res.data : [];
+
         if (rows.length) {
           setTableData(rows);
         } else {
@@ -104,6 +118,7 @@ export default function IGMEDI() {
         "Network/Server error.";
 
       setTableData([]);
+
       if (isNoDataError(errText)) {
         setError(null);
         toast.info("No data found.");
@@ -115,23 +130,24 @@ export default function IGMEDI() {
       setGoLoading(false);
     }
   };
-const handleDownloadText = () =>
-  exportTextDirect({
-    updateFn: fetchDynamicReportData,
-    toast,
-    setLoading,
-    fileName: `ForwardingNote_${movementCarrierName}_${new Date()
-      .toISOString()
-      .slice(0, 10)}.txt`,
-    buildBody: () => ({
-      spName: "forwardingnotetext",
-      jsonData: {
-        ...transformed,
-        shippingLineId: userData?.companyId,
-        userId: userData?.userId,
-      },
-    }),
-  });
+
+  const handleDownloadText = () =>
+    exportTextDirect({
+      updateFn: fetchDynamicReportData,
+      toast,
+      setLoading,
+      fileName: `ForwardingNote_${movementCarrierName}_${new Date()
+        .toISOString()
+        .slice(0, 10)}.txt`,
+      buildBody: () => ({
+        spName: "forwardingnotetext",
+        jsonData: {
+          ...transformed,
+          shippingLineId: userData?.companyId,
+          userId: userData?.userId,
+        },
+      }),
+    });
 
   const handleChangeEventFunctions = useMemo(
     () =>
@@ -141,20 +157,23 @@ const handleDownloadText = () =>
       }),
     [setFormData, jsonData.igmEdiFields],
   );
+
   return (
     <ThemeProvider theme={theme}>
       <form onSubmit={handleSubmit}>
         <section className="py-1 px-4">
           <Box className="flex justify-between items-end py-1">
-            <h1 className="text-left text-base flex items-end m-0 ">
+            <h1 className="text-left text-base flex items-end m-0">
               Forwarding Note
             </h1>
           </Box>
-          <Box className="border border-solid border-black rounded-[4px] ">
-            <Box className="sm:grid sm:grid-cols-3 gap-2 flex flex-col p-1 border-b border-b-solid border-b-black ">
+
+          <Box className="border border-solid border-black rounded-[4px]">
+            <Box className="sm:grid sm:grid-cols-3 gap-2 flex flex-col p-1 border-b border-b-solid border-b-black">
               <CustomInput
                 fields={jsonData.igmEdiFields.filter(
-                  (field) => field.name !== "textFile" || isNhavaSheva,
+                  (field) =>
+                    field.name !== "textFile" || showTextDownload,
                 )}
                 formData={formData}
                 setFormData={setFormData}
@@ -163,12 +182,13 @@ const handleDownloadText = () =>
               />
             </Box>
           </Box>
-          <Box className="w-full flex mt-2  gap-2">
+
+          <Box className="w-full flex mt-2 gap-2">
             <CustomButton
               text={goLoading ? "Loading..." : "GO"}
               type="submit"
               onClick={handleSubmit}
-              disabled={loading}
+              disabled={loading || goLoading}
             />
 
             <DynamicReportDownloadExcelButton
@@ -181,14 +201,16 @@ const handleDownloadText = () =>
               buttonStyles="custom-btn"
               disabled={!tableFormData.length}
             />
-            {isNhavaSheva && (
+
+            {showTextDownload && (
               <CustomButton
                 text="DOWNLOAD TO TEXT"
                 buttonStyles="custom-btn"
                 onClick={handleDownloadText}
-                disabled={false}
+                disabled={loading}
               />
             )}
+
             <CustomButton
               text="Cancel"
               buttonStyles="!text-[white] !bg-[#f5554a] !text-[11px]"
@@ -198,6 +220,7 @@ const handleDownloadText = () =>
           </Box>
         </section>
       </form>
+
       <Box className="p-0">
         <DynamicReportTable
           data={tableData}
@@ -205,6 +228,7 @@ const handleDownloadText = () =>
           onSelectedEditedChange={setTableFormData}
         />
       </Box>
+
       <ToastContainer />
     </ThemeProvider>
   );

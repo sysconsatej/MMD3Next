@@ -43,15 +43,34 @@ const fieldData = {
       orderBy: "p.name",
       isEdit: true,
     },
+    // {
+    //   label: "FPD",
+    //   name: "fpd",
+    //   type: "dropdown",
+    //   tableName: "tblPort t",
+    //   idColumn: "id",
+    //   joins:
+    //     "JOIN tblMasterData m ON m.id = t.portTypeId JOIN tblCountry c ON c.id = t.countryId",
+    //   where: "m.name IN ('INLAND PORT') and c.name = 'India'",
+    //   displayColumn: "t.name",
+    //   searchColumn: "t.name",
+    //   orderBy: "t.name",
+    //   isEdit: true,
+    // },
     {
       label: "FPD",
       name: "fpd",
       type: "dropdown",
       tableName: "tblPort t",
       idColumn: "id",
-      joins:
-        "JOIN tblMasterData m ON m.id = t.portTypeId JOIN tblCountry c ON c.id = t.countryId",
-      where: "m.name IN ('INLAND PORT') and c.name = 'India'",
+      joins: `
+    JOIN tblMasterData m ON m.id = t.portTypeId
+    JOIN tblCountry c ON c.id = t.countryId
+    JOIN tblCarrierPort cp ON cp.fpdId = t.id AND cp.status = 1
+    JOIN tblCompany co ON co.panNo = cp.panNo
+  `,
+      selectedConditions: [{ movementCarrierId: "co.id" }],
+      where: "m.name = 'INLAND PORT' AND c.name = 'India'",
       displayColumn: "t.name",
       searchColumn: "t.name",
       orderBy: "t.name",
@@ -76,6 +95,18 @@ const fieldData = {
       changeFun: "handleDropdownChange",
       isEdit: true,
     },
+    // {
+    //   label: "Movement Carrier",
+    //   name: "movementCarrierId",
+    //   type: "dropdown",
+    //   displayColumn: "c.code",
+    //   searchColumn: "c.code",
+    //   tableName: "tblCompany c",
+    //   joins: `join tblCompanySubtype cs on cs.companyId = c.id join tblUser u2 on u2.id = cs.subTypeId and u2.roleCode = 'CTO'`,
+    //   orderBy: "c.name",
+    //   foreignTable: "name,tblCompany",
+    //   isEdit: true,
+    // },
     {
       label: "Movement Carrier",
       name: "movementCarrierId",
@@ -83,7 +114,24 @@ const fieldData = {
       displayColumn: "c.code",
       searchColumn: "c.code",
       tableName: "tblCompany c",
-      joins: `join tblCompanySubtype cs on cs.companyId = c.id join tblUser u2 on u2.id = cs.subTypeId and u2.roleCode = 'CTO'`,
+      joins: `
+    JOIN tblCompanySubtype cs
+      ON cs.companyId = c.id
+    JOIN tblUser u2
+      ON u2.id = cs.subTypeId
+      AND u2.roleCode = 'CTO'
+    JOIN tblCarrierPort carrier
+      ON carrier.panNo = c.panNo
+      AND carrier.status = 1
+      AND carrier.companyId = ${userData?.companyId}
+    JOIN tblBL bl
+      ON bl.movementCarrierId = carrier.id
+  `,
+      selectedConditions: [
+        { vessel: "bl.podVesselId" },
+        { voyage: "bl.podVoyageId" },
+      ],
+      whereCondition: "c.status = 1",
       orderBy: "c.name",
       foreignTable: "name,tblCompany",
       isEdit: true,
