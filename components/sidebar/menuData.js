@@ -568,6 +568,11 @@ export const navItems = [
         href: "/reports/customAndPort/scmtSda",
         isShow: false,
       },
+      {
+        name: "SCMTR-SAA",
+        href: "/reports/customAndPort/scmtrSaa",
+        isShow: false,
+      },
     ],
   },
   {

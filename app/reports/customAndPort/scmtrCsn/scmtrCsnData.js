@@ -44,6 +44,12 @@ const fieldData = {
       orderBy: "p.name",
       isEdit: true,
     },
+    {
+      label: "Include trnsprtDoc/itemDtls/itnry for prevDec=Y",
+      name: "isShow",
+      type: "checkbox",
+      isEdit: true,
+    },
   ],
 };
 
